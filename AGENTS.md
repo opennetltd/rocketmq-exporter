@@ -81,7 +81,7 @@ See `@docs/architecture.md` for the component map and data flow.
 
 ## Decisions & open work
 
-See **`docs/adr/`** (`ADR-NNNN-*.md`) — design decisions and the open worklist travel with the repo.
+Design decisions moved to sre-hub: https://github.com/opennetltd/sre-hub/tree/master/openspec/changes/archive/2026-11-30-rocketmq-exporter-adr (frozen there; a new decision goes to a hub change). `docs/adr/` holds only a redirect stub.
 
 ## Skills
 
