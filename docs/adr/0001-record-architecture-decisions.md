@@ -1,3 +1,4 @@
+<!-- legacy-redirect: openspec/changes/archive/2026-11-30-rocketmq-exporter-adr/0001-record-architecture-decisions.md -->
 # Moved to sre-hub
 
 The architecture decisions that were in this file moved to sre-hub on 2026-11-30 (SRE-17161, D101):
