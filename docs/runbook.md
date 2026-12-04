@@ -58,6 +58,12 @@ mvn checkstyle:check
   This is intentional: stale metrics are worse than no metrics for alerting.
 - **`RMQMetricsServiceImpl.writeEscapedHelp` omits `# HELP` / `# TYPE` lines** — the output is
   valid Prometheus text but lacks type hints. Grafana and Prometheus will still scrape it correctly.
+- **`rocketmq_client_*` has several rows per pod** — `ClientMetricTaskRunnable` emits one series per
+  entry in the group's connection set, labelled `clientAddr` (TCP address) and `clientId`, so one pod
+  showed up as 2-5 rows. A plain `sum()` over these metrics inflates (3.65x for gh, 1.87x for ng,
+  measured 2026-09-17). Rows with the same `clientId` carry the same values (running info is fetched
+  per `clientId`), so dedupe by `clientId` first, e.g.
+  `sum(max by (group, topic, clientId) (rocketmq_client_consume_ok_msg_tps))`.
 
 ---
 
